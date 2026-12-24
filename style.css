@@ -1,0 +1,42 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f6f6ef; color: #173d34; font: 16px/1.5 system-ui, sans-serif }
+header, strong, button, h2, form, .mark, .icon { display: flex; align-items: center; gap: 12px }
+header { max-width: 1100px; margin: auto; padding: 24px; justify-content: space-between }
+strong { font-size: 25px; letter-spacing: -1px }
+.mark, .icon { width: 38px; height: 38px; justify-content: center; border-radius: 12px; background: #d8f59c; font-size: 28px }
+.badge { padding: 5px 14px; background: #ffebbb; color: #714915; border-radius: 25px; font-weight: 650; font-size: 14px }
+main { width: min(880px, 92%); margin: 3vh auto; text-align: center }
+h1 { font-size: clamp(32px, 6vw, 56px); margin: 0; line-height: 1.15; letter-spacing: -.055em }
+h1 span { color: #348359 }
+p, footer { color: #546a61; margin: 12px 0 28px }
+section { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px }
+button, input { font: inherit; color: inherit }
+button, article { border: 1px solid #dce3d9; border-radius: 18px; background: white }
+button { cursor: pointer; font-weight: 600; text-align: left }
+section button { padding: 18px; display: grid; grid-template-columns: 1fr auto }
+section button:hover { border-color: #348359; background: #fcfff8 }
+.icon { grid-column: 1/-1; background: #def3e6 }
+button:nth-child(2) .icon { background: #ffe6cf }
+button:nth-child(3) .icon { background: #e9e3fc }
+article { text-align: left; box-shadow: 0 10px 30px #173d340a }
+h2 { margin: 0; padding: 16px 22px; font-size: 18px; border-bottom: 1px solid #edf0ea }
+h2 .mark { background: #174d3b; color: #d8f59c; border-radius: 50% }
+.log { height: clamp(230px, 30vh, 360px); overflow: auto; padding: 20px }
+.log div { width: fit-content; max-width: min(85%, 510px); padding: 12px 16px; margin-bottom: 12px; overflow-wrap: anywhere }
+b { display: block; font-size: 13px; margin-bottom: 3px }
+.reply { background: #eff4ee; border-radius: 4px 18px 18px }
+.mine { margin-left: auto; background: #d8f59c; border-radius: 18px 4px 18px 18px }
+form { margin: 14px; border: 1px solid #ccd7cd; border-radius: 14px; padding: 6px 6px 6px 14px }
+form:focus-within { outline: 2px solid #348359 }
+input { flex: 1; min-width: 0; border: none; outline: none }
+form button { background: #174d3b; color: white; padding: 11px 18px; border-radius: 10px }
+button:disabled { opacity: .68; cursor: default }
+footer { font-size: 13px }
+@media (max-width: 700px) {
+  section { grid-template-columns: 1fr; gap: 8px }
+  section button { display: flex; padding: 9px 12px; font-size: 14px }
+  section button span:last-child { margin-left: auto }
+  header { padding: 14px 4% }
+  form { margin: 8px; gap: 4px }
+  form button { padding: 10px }
+}

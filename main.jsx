@@ -23,6 +23,16 @@ const examples = [
   }
 ]
 
+const topics = [
+  ...examples,
+  { keywords: /address|postcode|pin code/i, icon: 'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13 M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0' },
+  { keywords: /cancel/i, icon: 'M5 5l14 14M19 5L5 19' },
+  { keywords: /payment|pay\b|upi|card/i, icon: examples[2].icon },
+  { keywords: /invoice|receipt|bill/i, icon: 'M5 3h14v18l-4-2-3 2-3-2-4 2z M9 8h6M9 12h6' },
+  { keywords: /gift|wrap/i, icon: 'M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C1 8 7-3 12 8C17-3 23 8 12 8' },
+  { keywords: /discount|coupon|promo|hello10/i, icon: 'M5 19L19 5M9 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M19 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0' }
+]
+
 function Icon({ path }) {
   return <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"
     stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -55,7 +65,7 @@ function App() {
         if (!response.ok) throw new Error('FAQ request failed')
         const rows = await response.json()
         setFaqs(rows.map(row => {
-          const topic = examples.findLast(item => item.keywords.test(row.question))
+          const topic = topics.findLast(item => item.keywords.test(row.question))
           return { ...row, keywords: topic?.keywords, icon: topic?.icon ?? examples[0].icon }
         }))
         setSource('Supabase')
@@ -68,16 +78,17 @@ function App() {
   }, [])
   const [draft, setDraft] = useState('')
   const [messages, setMessages] = useState([
-    { text: 'Hi! I’m Mira. Ask me about delivery, returns or refunds. You can also pick a question above.' }
+    { text: 'Hi! I’m Mira. Type a question about your order or choose a card above.' }
   ])
   const log = useRef(null)
   useEffect(() => {
     log.current.scrollTop = log.current.scrollHeight
+    if (messages.length > 1) log.current.scrollIntoView({ block: 'nearest' })
   }, [messages])
 
   function ask(text, selected) {
     if (!text.trim()) return
-    const topic = examples.findLast(item => item.keywords.test(text))
+    const topic = topics.findLast(item => item.keywords.test(text))
     const match = selected ?? faqs.find(faq => faq.question.toLowerCase() === text.trim().toLowerCase())
       ?? faqs.find(faq => faq.keywords?.test(text) && faq.keywords === topic?.keywords)
     const reply = match?.answer ?? 'I couldn’t find an answer. Try selecting a question above.'
@@ -114,7 +125,11 @@ function App() {
           <button disabled={!draft.trim()}>Send <Icon path="M4 12h16m-7-7 7 7-7 7" /></button>
         </form>
       </article>
-      <footer role="status">FAQ source · {source}<br />Fictional orders only · Messages clear when you refresh.</footer>
+      <footer>
+        <span role="status">FAQ source · {source}</span><br />
+        Fictional orders only · Messages clear when you refresh.
+        <div>© {new Date().getFullYear()} Sahaay. All rights reserved.</div>
+      </footer>
     </main>
   </>
 }

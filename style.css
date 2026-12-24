@@ -16,8 +16,9 @@ button { cursor: pointer; font-weight: 600; text-align: left }
 section button { padding: 18px; display: grid; grid-template-columns: 1fr auto }
 section button:hover { border-color: #348359; background: #fcfff8 }
 .icon { grid-column: 1/-1; background: #def3e6 }
-button:nth-child(2) .icon { background: #ffe6cf }
-button:nth-child(3) .icon { background: #e9e3fc }
+button:nth-child(3n+2) .icon { background: #ffe6cf }
+button:nth-child(3n) .icon { background: #e9e3fc }
+footer div { margin-top: 12px; font-weight: 600 }
 article { text-align: left; box-shadow: 0 10px 30px #173d340a }
 h2 { margin: 0; padding: 16px 22px; font-size: 18px; border-bottom: 1px solid #edf0ea }
 h2 .mark { background: #174d3b; color: #d8f59c; border-radius: 50% }
